@@ -1,0 +1,10 @@
+local p=game.Players.LocalPlayer
+local c=p.Character or p.CharacterAdded:Wait()
+local tS=game:GetService("TweenService")
+local oG=p:WaitForChild("PlayerGui"):FindFirstChild("BrainrotHub")
+if oG then oG:Destroy() end
+local sG=Instance.new("ScreenGui")sG.Name="BrainrotHub"sG.Parent=p:WaitForChild("PlayerGui")
+local f=Instance.new("Frame")f.Size=UDim2.new(0,250,0,120)f.Position=UDim2.new(0.5,-125,0.5,-60)f.BackgroundColor3=Color3.fromRGB(50,50,50)f.Active=true f.Draggable=true f.Parent=sG
+local t=Instance.new("TextLabel")t.Size=UDim2.new(1,0,0,30)t.BackgroundTransparency=1 t.Text="Brainrot Hub" t.TextColor3=Color3.fromRGB(255,255,255) t.Font=Enum.Font.SourceSansBold t.TextSize=24 t.Parent=f
+local b1=Instance.new("TextButton") b1.Size=UDim2.new(0.8,0,0,40) b1.Position=UDim2.new(0.1,0,0.5,-20) b1.BackgroundColor3=Color3.fromRGB(100,100,255) b1.Text="Teleport to Red Line" b1.TextColor3=Color3.fromRGB(255,255,255) b1.Font=Enum.Font.SourceSans b1.TextSize=20 b1.Parent=f
+b1.MouseButton1Click:Connect(function() local r=c:WaitForChild("HumanoidRootPart") local tgt=Vector3.new(50,5,50) local ti=TweenInfo.new(1.5,Enum.EasingStyle.Quad,Enum.EasingDirection.Out) local goal={CFrame=CFrame.new(tgt)} local tw=tS:Create(r,ti,goal) tw:Play() end)
